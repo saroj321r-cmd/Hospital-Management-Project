@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Patient</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#eef4ff;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:450px;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 0 20px rgba(0,0,0,.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#2563eb;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:8px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Update Patient</h2>
+
+<form
+action="/updatePatient/<%= patient._id %>"
+method="POST">
+
+<input
+type="text"
+name="patientName"
+value="<%= patient.patientName %>">
+
+<input
+type="number"
+name="age"
+value="<%= patient.age %>">
+
+<input
+type="text"
+name="disease"
+value="<%= patient.disease %>">
+
+<input
+type="text"
+name="doctorName"
+value="<%= patient.doctorName %>">
+
+<input
+type="number"
+name="fees"
+value="<%= patient.fees %>">
+
+<button>Update Patient</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

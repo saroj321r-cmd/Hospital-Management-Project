@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Patients</title>
+
+    <style>
+
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+}
+
+.search-box{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.search-box input{
+    width:350px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+}
+
+.search-box button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#3b82f6;
+    color:white;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#1e293b;
+    color:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#3b82f6;
+}
+
+th,td{
+    padding:15px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#273549;
+}
+
+.update{
+    text-decoration:none;
+    background:#22c55e;
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+}
+
+.delete{
+    text-decoration:none;
+    background:#ef4444;
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<h1>All Patients</h1>
+
+<div class="search-box">
+
+    <form action="/searchPatient">
+
+        <input
+        type="text"
+        name="patientName"
+        placeholder="Search Patient">
+
+        <button>Search</button>
+
+    </form>
+
+</div>
+
+<table>
+
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Disease</th>
+    <th>Doctor</th>
+    <th>Fees</th>
+    <th>Actions</th>
+</tr>
+
+<% patients.forEach((patient)=>{ %>
+
+<tr>
+
+<td><%= patient.patientName %></td>
+<td><%= patient.age %></td>
+<td><%= patient.disease %></td>
+<td><%= patient.doctorName %></td>
+<td><%= patient.fees %></td>
+
+<td>
+
+<a
+href="/updatePatient/<%= patient._id %>"
+class="update">
+Update
+</a>
+
+<a
+href="/deletePatient/<%= patient._id %>"
+class="delete">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Patient</title>
+
+    <style>
+
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:500px;
+    background:#1e293b;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(0,0,0,.4);
+}
+
+h2{
+    text-align:center;
+    color:#60a5fa;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    background:#334155;
+    color:white;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#3b82f6;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#2563eb;
+}
+        
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Patient</h2>
+
+    <form action="/addPatient" method="POST">
+
+        <input type="text" name="patientName" placeholder="Patient Name">
+
+        <input type="number" name="age" placeholder="Age">
+
+        <input type="text" name="disease" placeholder="Disease">
+
+        <input type="text" name="doctorName" placeholder="Doctor Name">
+
+        <input type="number" name="fees" placeholder="Fees">
+
+        <button>Register Patient</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
